@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collector’s Cabinet – আমার সংগ্রহ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&family=Noto+Serif+Bengali:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E3EAE5;--ink:#10312B;--brass:#8F6B1C;--plum:#5A3A78;--card:#F1F5F2;--line:rgba(16,49,43,.2);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E211D;--ink:#DDE8E2;--brass:#D2A94A;--plum:#B79AD6;--card:#15302A;--line:rgba(221,232,226,.22);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E211D;--ink:#DDE8E2;--brass:#D2A94A;--plum:#B79AD6;--card:#15302A;--line:rgba(221,232,226,.22);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+.bn{font-family:"Noto Serif Bengali","Bodoni Moda",serif;font-weight:500}
+header.top{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}
+header.top b{font-family:"Bodoni Moda",serif;font-size:18px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:48px 0 40px}
+.hero h1{font-size:clamp(44px,8vw,92px);letter-spacing:-.02em}
+.hero .bn{display:block;font-size:clamp(24px,4vw,36px);color:var(--plum);margin:14px 0 18px}
+.hero p{max-width:44ch;margin:0 0 14px;font-size:17px}
+.hero .tally{color:var(--brass);font-weight:700}
+.emblem{width:100%;max-width:420px;justify-self:center;animation:turn 1.8s cubic-bezier(.2,.7,.2,1) both}
+.emblem ellipse{fill:none;stroke:var(--ink);stroke-width:.7;opacity:.75}
+.emblem ellipse:nth-child(3n){stroke:var(--brass);opacity:1}
+.emblem .hub{fill:var(--paper);stroke:var(--plum);stroke-width:2}
+@keyframes turn{from{transform:rotate(-40deg) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{font:500 15px "DM Sans",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sel{font:400 15px "DM Sans",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}.search{flex:1 1 180px;min-width:150px;font:400 15px "DM Sans",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;padding:32px 0 56px}
+.item{all:unset;box-sizing:border-box;cursor:pointer;display:block}
+.item:focus-visible{outline:3px solid var(--plum);outline-offset:6px;border-radius:6px}
+.stage{display:flex;align-items:center;justify-content:center;height:170px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.stage svg{display:block;max-width:86%;max-height:86%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));transition:transform .25s}
+.stage img.p{display:block;max-width:86%;max-height:146px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));transition:transform .25s}.item:hover .stage img.p{transform:translateY(-4px) rotate(-1.5deg)}.r{border-radius:50%}.big{display:block;max-width:100%;max-height:340px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}.th{display:flex;gap:8px;justify-content:center;margin-top:12px}.thb{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:2px;cursor:pointer}.thb img{display:block;height:48px;max-width:90px;object-fit:contain}.dbody .stage{flex-direction:column}.item:hover .stage svg{transform:translateY(-4px) rotate(-1.5deg)}
+.item h3{font-size:21px;margin:12px 0 2px}
+.meta{font-size:14px;opacity:.8}
+.tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--plum);border:1px solid var(--plum);border-radius:4px;padding:0 7px}
+.tag.rare{color:var(--brass);border-color:var(--brass)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 0;opacity:.8}
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:0;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(6,20,17,.6)}
+dialog[open]{animation:pop .22s ease-out}
+@keyframes pop{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.x{font:500 15px "DM Sans",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
+.dbody{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 18px 24px}
+.dbody .stage{height:auto;min-height:220px;padding:18px}
+.dbody h2{font-size:32px;margin-bottom:12px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+dt{opacity:.7}dd{margin:0;font-weight:500}dd a{color:var(--plum)}
+.note{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:14px;opacity:.8}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-top:28px}.emblem{max-width:260px;order:-1}.dbody{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><b>Collector’s Cabinet</b><span id="count"></span></header>
+<section class="hero">
+<div>
+<h1>Notes &amp; coins from around the world</h1>
+<span class="bn">আমার সংগ্রহ</span>
+<p>Every piece I’ve gathered, with its country, year, grade and details. Tap any item to see more.</p>
+<p class="tally" id="tally"></p>
+</div>
+<svg class="emblem" id="emblem" viewBox="0 0 400 400" role="img" aria-label="Decorative security-print rosette"></svg>
+</section>
+</div>
+<div class="bar"><div class="wrap">
+<button class="pill" data-f="all" aria-pressed="true">All</button>
+<button class="pill" data-f="note" aria-pressed="false">Banknotes</button>
+<button class="pill" data-f="coin" aria-pressed="false">Coins</button>
+<select class="sel" id="cs" aria-label="Country"><option value="">All countries</option></select><select class="sel" id="so" aria-label="Sort"><option value="c">Country A–Z</option><option value="n">Newest first</option><option value="o">Oldest first</option></select>
+<input class="search" id="q" type="search" placeholder="Search name, country, year" aria-label="Search the collection">
+</div></div>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer><div class="wrap">Collection data from Numista.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><span class="meta" id="dk"></span><button class="x" id="close">Close</button></div>
+<div class="dbody"><div class="stage" id="dart"></div><div><h2 id="dt"></h2><dl id="dl"></dl></div><p class="note" id="dn"></p></div>
+</dialog>
+
+<script src="items.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function rosette(cx,cy,r,n){let s='';for(let i=0;i<n;i++)s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r*.34).toFixed(1)}" transform="rotate(${(i*180/n).toFixed(1)} ${cx} ${cy})"/>`;return s}
+function waves(w,h,n,f){let s='';for(let k=0;k<n;k++){let d='';for(let x=0;x<=w;x+=8){const y=h/2+h*.38*Math.sin(x/(w/f)+k*.32)*Math.cos(k*.18);d+=(x?'L':'M')+x+' '+y.toFixed(1)}s+=`<path d="${d}"/>`}return s}
+function art(it,tag){
+const g='g'+it.id+tag;
+if(it.kind==='note'){
+return `<svg viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="${it.name} banknote illustration"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${it.c[0]}"/><stop offset="1" stop-color="${it.c[1]}"/></linearGradient></defs><rect width="320" height="160" rx="6" fill="url(#${g})"/><g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".6">${waves(320,160,22,5)}</g><rect x="9" y="9" width="302" height="142" rx="3" fill="none" stroke="#fff" stroke-opacity=".7"/><g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".6">${rosette(244,80,48,18)}</g><circle cx="244" cy="80" r="14" fill="${it.c[0]}" stroke="#fff" stroke-opacity=".8"/><text x="24" y="132" font-family="Bodoni Moda,serif" font-weight="700" font-size="${it.den.length>5?28:it.den.length>3?40:56}" fill="#fff">${it.den}</text><text x="24" y="38" font-family="DM Sans,sans-serif" font-size="12" fill="#fff" fill-opacity=".9">${it.country}</text></svg>`}
+return `<svg viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="${it.name} coin illustration"><defs><radialGradient id="${g}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${it.c[1]}"/><stop offset="1" stop-color="${it.c[0]}"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#${g})"/><circle cx="100" cy="100" r="86" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 4"/><g fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".7">${rosette(100,100,70,14)}</g><text x="100" y="${it.den?112:106}" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="700" font-size="${it.den.length>3?32:it.den.length>2?42:56}" fill="#000" fill-opacity=".65">${it.den||'◆'}</text><text x="100" y="150" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#000" fill-opacity=".6">${it.year}</text></svg>`}
+document.getElementById('emblem').innerHTML=rosette(200,200,180,36)+rosette(200,200,120,24)+rosette(200,200,66,16)+'<circle class="hub" cx="200" cy="200" r="22"/>';
+const grid=document.getElementById('grid'),q=document.getElementById('q'),dlg=document.getElementById('dlg'),cs=document.getElementById('cs'),so=document.getElementById('so');
+let filter='all';
+const nn=ITEMS.filter(i=>i.kind==='note').length,cn=ITEMS.filter(i=>i.kind==='coin').length;
+const pcs=ITEMS.reduce((s,i)=>s+i.g.reduce((a,x)=>a+x[1],0),0);
+const cty=[...new Set(ITEMS.map(i=>i.country))].sort();
+cs.innerHTML+=cty.map(c=>`<option>${c}</option>`).join('');
+document.getElementById('count').textContent=pcs+' pieces';
+document.getElementById('tally').textContent=`${nn} banknote types, ${cn} coin types, ${cty.length} countries`;
+const thumb=i=>i.img?`<img class="p${i.kind==='coin'?' r':''}" src="${i.img[0]}" alt="${i.name.replace(/"/g,'&quot;')}">`:art(i,'c');
+let cur=null;
+const gs=i=>i.g.map(x=>x[0]+(x[1]>1?' ×'+x[1]:'')).join(', ');
+function render(){
+const s=q.value.trim().toLowerCase();
+const list=ITEMS.filter(i=>(filter==='all'||i.kind===filter)&&(!cs.value||i.country===cs.value)&&(!s||[i.name,i.country,i.year,i.mat,i.ref].join(' ').toLowerCase().includes(s)));
+list.sort((a,b)=>so.value==='n'?b.y-a.y:so.value==='o'?a.y-b.y:a.country.localeCompare(b.country)||a.y-b.y);
+grid.innerHTML=list.length?list.map(i=>`<button class="item" data-id="${i.id}"><div class="stage">${thumb(i)}</div><h3>${i.name}</h3><div class="meta">${i.country}, ${i.year}</div><span class="tag">${gs(i)}</span></button>`).join(''):'<p class="empty">Nothing matches. Try a different word or filter.</p>'}
+document.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.pill').forEach(p=>p.setAttribute('aria-pressed',p===b));render()}));
+q.addEventListener('input',render);cs.addEventListener('change',render);so.addEventListener('change',render);
+grid.addEventListener('click',e=>{
+const b=e.target.closest('.item');if(!b)return;
+const it=ITEMS.find(i=>i.id==b.dataset.id);
+document.getElementById('dk').textContent=it.kind==='note'?'Banknote':'Coin';
+document.getElementById('dt').textContent=it.name;
+cur=it;document.getElementById('dart').innerHTML=it.img?`<img id="mi" class="big${it.kind==='coin'?' r':''}" src="${it.img[0]}" alt="${it.name.replace(/"/g,'&quot;')}">`+(it.img.length>1?'<div class="th">'+it.img.map((s,k)=>`<button class="thb" data-k="${k}" aria-label="Photo ${k+1}"><img src="${s}" alt=""></button>`).join('')+'</div>':''):art(it,'d');
+const rows=[['Country',it.country],['Year',it.year],['Face value',it.den+' ('+it.cur+')'],['Material',it.mat],['Size',it.size],['Weight',it.wt],['Grade',gs(it)],['Catalogue',it.ref],['Numista',`<a href="https://en.numista.com/${it.n}" target="_blank" rel="noopener">N# ${it.n}</a>`]].filter(r=>r[1]);
+document.getElementById('dl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+document.getElementById('dn').textContent=it.note;document.getElementById('dn').hidden=!it.note;
+dlg.showModal()});
+document.getElementById('dart').addEventListener('click',e=>{const t=e.target.closest('.thb');if(t&&cur)document.getElementById('mi').src=cur.img[t.dataset.k]});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+</script>
+</body>
+</html>
