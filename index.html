@@ -127,7 +127,7 @@ const it=ITEMS.find(i=>i.id==b.dataset.id);
 document.getElementById('dk').textContent=it.kind==='note'?'Banknote':'Coin';
 document.getElementById('dt').textContent=it.name;
 cur=it;document.getElementById('dart').innerHTML=it.img?`<img id="mi" class="big${it.kind==='coin'?' r':''}" src="${it.img[0]}" alt="${it.name.replace(/"/g,'&quot;')}">`+(it.img.length>1?'<div class="th">'+it.img.map((s,k)=>`<button class="thb" data-k="${k}" aria-label="Photo ${k+1}"><img src="${s}" alt=""></button>`).join('')+'</div>':''):art(it,'d');
-const rows=[['Country',it.country],['Year',it.year],['Face value',it.den+' ('+it.cur+')'],['Material',it.mat],['Size',it.size],['Weight',it.wt],['Grade',gs(it)],['Catalogue',it.ref],['Numista',`<a href="https://en.numista.com/${it.n}" target="_blank" rel="noopener">N# ${it.n}</a>`]].filter(r=>r[1]);
+const rows=[['Country',it.country],['Year',it.year],['Face value',it.den+' ('+it.cur+')'],['Material',it.mat],['Size',it.size],['Weight',it.wt],['Grade',gs(it)],['Catalogue',it.ref],['Numista',/^\d+$/.test(it.n)?`<a href="https://en.numista.com/${it.n}" target="_blank" rel="noopener">N# ${it.n}</a>`:'']].filter(r=>r[1]);
 document.getElementById('dl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
 document.getElementById('dn').textContent=it.note;document.getElementById('dn').hidden=!it.note;
 dlg.showModal()});
@@ -135,6 +135,9 @@ document.getElementById('dart').addEventListener('click',e=>{const t=e.target.cl
 document.getElementById('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 render();
+let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(render,200)};
+function probe(it){if(it.img)return;const f=[];let k=1;(function next(){if(k>6){if(f.length){it.img=f;later()}return}const im=new Image();im.onload=()=>{f.push(im.src.split('/').slice(-2).join('/'));k++;next()};im.onerror=()=>{if(f.length){it.img=f;later()}};im.src='images/'+it.n+'-'+k+'.jpg'})()}
+ITEMS.forEach(probe);
 </script>
 </body>
 </html>

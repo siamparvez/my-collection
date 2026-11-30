@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – Collector’s Cabinet</title>
+<style>
+:root{--paper:#E3EAE5;--ink:#10312B;--brass:#8F6B1C;--plum:#5A3A78;--card:#F1F5F2;--line:rgba(16,49,43,.25);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0E211D;--ink:#DDE8E2;--brass:#D2A94A;--plum:#B79AD6;--card:#15302A;--line:rgba(221,232,226,.28);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px}
+h1{font:700 30px/1.1 Georgia,"Times New Roman",serif;margin:0 0 4px}
+h2{font:700 20px Georgia,serif;margin:0 0 12px}
+.sub{opacity:.8;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.hint{font-weight:400;opacity:.75;font-size:13px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{min-height:70px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-weight:600;font-size:16px;font-family:inherit;color:var(--paper);background:var(--ink);border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:6px 14px;font-size:14px}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+#log{white-space:pre-wrap;font-size:14px;margin-top:14px}
+.err{color:#B3261E}.ok{color:#1F7A3E;font-weight:600}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}
+ol{padding-left:20px;margin:8px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div><h1>Admin panel</h1><p class="sub">Notun item ar photo ekhane jog korun.</p></div><button class="ghost" id="out" hidden>Logout</button></div>
+
+<section class="card" id="setup" hidden>
+<h2>Prothombar setup</h2>
+<p class="sub" style="margin-bottom:0">Eta ekbar-i korte hobe. Apnar browser e save thakbe.</p>
+<label for="ow">GitHub username</label><input id="ow" autocomplete="off">
+<label for="rp">Repository name <span class="hint">(jemon my-collection)</span></label><input id="rp" autocomplete="off">
+<label for="tk">Access token <span class="hint">(neeche dekhun kivabe banabe)</span></label><input id="tk" type="password" autocomplete="off">
+<p class="err" id="se"></p>
+<button id="sv">Save</button>
+<details><summary>Access token kivabe banabo?</summary>
+<ol>
+<li>GitHub e login kore upor dane apnar chobi e click korun, tarpor <b>Settings</b>.</li>
+<li>Niche bam dike <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+<li>Token name: <b>collection-admin</b>. Expiration: <b>1 year</b> (ba je somoy chan).</li>
+<li><b>Repository access</b> e <b>Only select repositories</b> choose kore apnar my-collection repository select korun.</li>
+<li><b>Permissions → Repository permissions → Contents</b> ke <b>Read and write</b> korun.</li>
+<li><b>Generate token</b> e click kore je lomba code ta dekhabe seta copy kore ekhane boshan.</li>
+</ol>
+<p>Ei token kauke dibenna. Onno kono computer e ei page e login korben na.</p></details>
+</section>
+
+<section class="card" id="main" hidden>
+<h2>Notun item</h2>
+<div class="two"><div><label for="kind">Type</label><select id="kind"><option value="note">Banknote</option><option value="coin">Coin</option></select></div>
+<div><label for="yr">Year *</label><input id="yr" placeholder="1974"></div></div>
+<label for="nm">Name *</label><input id="nm" placeholder="1 Poisha">
+<label for="ct">Country *</label><input id="ct" placeholder="Bangladesh">
+<div class="two"><div><label for="dn">Face value</label><input id="dn" placeholder="1"></div><div><label for="cu">Currency</label><input id="cu" placeholder="Poisha"></div></div>
+<div class="two"><div><label for="mt">Material</label><input id="mt" placeholder="Aluminium"></div><div><label for="sz">Size</label><input id="sz" placeholder="20 mm"></div></div>
+<div class="two"><div><label for="wt">Weight</label><input id="wt" placeholder="0.8 g"></div><div><label for="rf">Catalogue ref</label><input id="rf" placeholder="KM# 1"></div></div>
+<div class="two"><div><label for="gr">Grade</label><select id="gr"><option>UNC</option><option>AU</option><option>XF</option><option>VF</option><option>F</option><option>VG</option><option>G</option></select></div>
+<div><label for="qt">Quantity</label><input id="qt" type="number" min="1" value="1"></div></div>
+<label for="nn">Numista number <span class="hint">(optional, jemon 1789)</span></label><input id="nn" placeholder="khali rakhte paren">
+<label for="no">Note <span class="hint">(optional)</span></label><textarea id="no"></textarea>
+<label for="ph">Photos <span class="hint">(joto khushi, prothom photo ta card e dekhabe)</span></label><input id="ph" type="file" accept="image/*" multiple>
+<p class="err" id="fe"></p>
+<button id="go">Add to website</button>
+<div id="log" role="status"></div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id),LS='cabinet_admin';
+let cfg=null;try{cfg=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+const h=location.hostname;
+if(h.endsWith('.github.io')){$('ow').value=h.split('.')[0];$('rp').value=location.pathname.split('/')[1]||''}
+function view(){const ok=cfg&&cfg.token;$('setup').hidden=!!ok;$('main').hidden=!ok;$('out').hidden=!ok}
+view();
+$('sv').onclick=async()=>{
+ const c={owner:$('ow').value.trim(),repo:$('rp').value.trim(),token:$('tk').value.trim()};
+ if(!c.owner||!c.repo||!c.token){$('se').textContent='Shob ghor puron korun.';return}
+ $('se').textContent='Check korchi...';cfg=c;
+ try{const r=await gh('GET','items.js');if(!r)throw new Error('items.js pawa jayni. Username ar repository naam thik ache?');localStorage.setItem(LS,JSON.stringify(c));$('se').textContent='';$('tk').value='';view()}
+ catch(e){cfg=null;$('se').textContent='Hocche na: '+e.message}
+};
+$('out').onclick=()=>{localStorage.removeItem(LS);cfg=null;view()};
+async function gh(method,path,body){
+ const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.token},body:body?JSON.stringify(body):undefined});
+ if(r.status===404&&method==='GET')return null;
+ const j=await r.json();if(!r.ok)throw new Error(r.status===401?'Token thik na ba expire hoyeche.':(j.message||r.status));return j}
+function u8b64(u){let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+const t2b=s=>u8b64(new TextEncoder().encode(s));
+const b2t=b=>{const s=atob(b.replace(/\s/g,''));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder().decode(u)};
+async function prep(f){const bm=await createImageBitmap(f);const k=Math.min(1,900/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return u8b64(new Uint8Array(await b.arrayBuffer()))}
+const log=m=>{$('log').className='';$('log').textContent=m};
+$('go').onclick=async()=>{
+ $('fe').textContent='';
+ const name=$('nm').value.trim(),country=$('ct').value.trim(),year=$('yr').value.trim();
+ if(!name||!country||!year){$('fe').textContent='Name, Country ar Year dite hobe.';return}
+ const btn=$('go');btn.disabled=true;
+ try{
+  log('Item list pocchi...');
+  const cur=await gh('GET','items.js');if(!cur)throw new Error('items.js pawa jayni.');
+  const data=JSON.parse(b2t(cur.content).replace(/^const ITEMS=/,'').replace(/;\s*$/,''));
+  const digits=($('nn').value.match(/\d+/)||[''])[0];
+  const n=digits||('x'+Date.now().toString(36));
+  const grade=$('gr').value,qty=Math.max(1,parseInt($('qt').value)||1);
+  const files=[...$('ph').files].slice(0,6);
+  let it=data.find(d=>String(d.n)===n);
+  if(it){const g=it.g.find(x=>x[0]===grade);if(g)g[1]+=qty;else it.g.push([grade,qty])}
+  else{
+   const coin=$('kind').value==='coin',m=year.match(/\d{4}/),hue=[...country].reduce((s,c)=>s+c.charCodeAt(0),0)*7%360;
+   it={id:digits?+digits:Date.now(),kind:$('kind').value,name,country,year,y:m?+m[0]:0,den:$('dn').value.trim(),cur:$('cu').value.trim(),mat:$('mt').value.trim(),size:$('sz').value.trim(),wt:$('wt').value.trim(),ref:$('rf').value.trim(),n,note:$('no').value.trim(),g:[[grade,qty]],
+    c:[`hsl(${hue},${coin?18:45}%,${coin?48:32}%)`,`hsl(${hue},${coin?15:40}%,${coin?82:72}%)`]};
+   data.push(it)}
+  if(files.length){
+   const paths=[];
+   for(let k=0;k<files.length;k++){
+    log(`Photo ${k+1}/${files.length} upload hocche...`);
+    const p=`images/${n}-${k+1}.jpg`,ex=await gh('GET',p);
+    await gh('PUT',p,{message:'Add photo '+n,content:await prep(files[k]),sha:ex?ex.sha:undefined});paths.push(p)}
+   it.img=paths}
+  log('Item list save hocche...');
+  await gh('PUT','items.js',{message:'Add '+name,content:t2b('const ITEMS='+JSON.stringify(data,null,1).replace(/</g,'\\u003c')+';\n'),sha:cur.sha});
+  $('log').className='ok';$('log').textContent='Hoye geche. Website e dekhte 1-2 minute lagbe. Dekhar age Ctrl+F5 chapun.';
+  ['nm','ct','yr','dn','cu','mt','sz','wt','rf','nn','no'].forEach(i=>$(i).value='');$('ph').value='';$('qt').value=1;
+ }catch(e){$('log').className='err';$('log').textContent='Hoyni: '+e.message}
+ btn.disabled=false};
+</script>
+</body>
+</html>
