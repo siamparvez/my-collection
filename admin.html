@@ -4,39 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Admin – Collector’s Cabinet</title>
+<title>Admin – SIAM’S COLLECTION</title>
 <style>
-:root{--paper:#E3EAE5;--ink:#10312B;--brass:#8F6B1C;--plum:#5A3A78;--card:#F1F5F2;--line:rgba(16,49,43,.25);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--paper:#0E211D;--ink:#DDE8E2;--brass:#D2A94A;--plum:#B79AD6;--card:#15302A;--line:rgba(221,232,226,.28);color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:20px}
-h1{font:700 30px/1.1 Georgia,"Times New Roman",serif;margin:0 0 4px}
-h2{font:700 20px Georgia,serif;margin:0 0 12px}
-.sub{opacity:.8;margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-.hint{font-weight:400;opacity:.75;font-size:13px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px}
-textarea{min-height:70px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{font-weight:600;font-size:16px;font-family:inherit;color:var(--paper);background:var(--ink);border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
-button.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:6px 14px;font-size:14px}
-button:disabled{opacity:.5;cursor:wait}
-:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
-#log{white-space:pre-wrap;font-size:14px;margin-top:14px}
-.err{color:#B3261E}.ok{color:#1F7A3E;font-weight:600}
-details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}
-ol{padding-left:20px;margin:8px 0}
-.top{display:flex;justify-content:space-between;align-items:center}
+:root{--paper:#0b1718;--ink:#edf0e8;--brass:#d8b46a;--plum:#c5a5d7;--card:#142426;--line:rgba(221,205,165,.2);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#23413b 0%,#0b1718 58%);color:var(--ink);font:400 15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:34px 22px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 2px 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+h1{font:700 clamp(32px,6vw,48px)/1.05 Georgia,serif;letter-spacing:-.04em;color:#f2dfb5;margin:0 0 9px}
+h1:before{content:"✦";display:block;font:16px system-ui;color:var(--brass);margin-bottom:12px}
+h2{font:700 23px Georgia,serif;letter-spacing:-.02em;color:#f0dfbd;margin:0 0 8px}
+.sub{color:#aebdb4;margin:0 0 20px}.top .sub{margin:0;font-size:14px}
+.card{background:linear-gradient(145deg,rgba(24,46,44,.96),rgba(16,34,34,.98));border:1px solid rgba(216,180,106,.25);border-radius:5px;padding:clamp(20px,4vw,32px);margin-bottom:20px;box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.card h2{display:flex;align-items:center;gap:10px}.card h2:before{content:"";width:3px;height:22px;background:var(--brass);display:inline-block}
+label{display:block;font-weight:650;font-size:12px;letter-spacing:.055em;color:#e4d6b7;margin:16px 0 6px}.hint{font-weight:400;letter-spacing:0;color:#a8b7ad;font-size:12px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#0d1d1e;border:1px solid rgba(216,180,106,.28);border-radius:3px;padding:11px 13px;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#71847a}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(216,180,106,.12)}
+input[type=file]{padding:12px;background:rgba(9,23,23,.55)}input[type=file]::file-selector-button{border:1px solid rgba(216,180,106,.45);background:#d8b46a;color:#142321;padding:8px 12px;margin-right:12px;border-radius:2px;font-weight:700;cursor:pointer}
+textarea{min-height:100px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;font-family:inherit;color:#142321;background:linear-gradient(135deg,#e4c77f,#c49a4d);border:1px solid #e6c77b;border-radius:3px;padding:12px 20px;cursor:pointer;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.ghost{background:transparent;color:#e8d7ad;border:1px solid rgba(216,180,106,.55);padding:8px 15px;font-size:11px}
+button:disabled{opacity:.5;cursor:wait;transform:none}:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+#log{white-space:pre-wrap;font-size:13px;margin-top:16px;padding:12px 14px;border-left:2px solid var(--brass);background:rgba(4,14,14,.42);color:#c9d5cd;min-height:12px}
+.err{color:#ff9d92}.ok{color:#b6dfb6;font-weight:650}
+details{margin-top:18px;padding:14px 16px;background:rgba(5,17,17,.38);border:1px solid var(--line);font-size:13px;color:#c4d0c7}
+summary{cursor:pointer;font-weight:700;color:#e4c77f}ol{padding-left:21px;margin:12px 0}li{padding:3px 0}
+#se,#fe{font-size:13px;margin:12px 0;color:#ff9d92}#setup .sub{margin-bottom:8px!important}#main>h2{margin-bottom:20px}#out{white-space:nowrap}
+@media(max-width:560px){.wrap{padding:20px 14px 48px}.top{align-items:flex-start}.two{grid-template-columns:1fr;gap:0}.card{padding:20px 17px}.top .sub{max-width:250px;font-size:12px}h1{font-size:34px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div><h1>Admin panel</h1><p class="sub">Notun item ar photo ekhane jog korun.</p></div><button class="ghost" id="out" hidden>Logout</button></div>
+<div class="top"><div><h1>Collection Studio</h1><p class="sub">SIAM’S COLLECTION · Add banknotes, coins &amp; photographs</p></div><button class="ghost" id="out" hidden>Logout</button></div>
 
 <section class="card" id="setup" hidden>
-<h2>Prothombar setup</h2>
+<h2>Connect your collection</h2>
 <p class="sub" style="margin-bottom:0">Eta ekbar-i korte hobe. Apnar browser e save thakbe.</p>
 <label for="ow">GitHub username</label><input id="ow" autocomplete="off">
 <label for="rp">Repository name <span class="hint">(jemon my-collection)</span></label><input id="rp" autocomplete="off">
@@ -56,7 +58,7 @@ ol{padding-left:20px;margin:8px 0}
 </section>
 
 <section class="card" id="main" hidden>
-<h2>Notun item</h2>
+<h2>Add a new treasure</h2>
 <div class="two"><div><label for="kind">Type</label><select id="kind"><option value="note">Banknote</option><option value="coin">Coin</option></select></div>
 <div><label for="yr">Year *</label><input id="yr" placeholder="1974"></div></div>
 <label for="nm">Name *</label><input id="nm" placeholder="1 Poisha">
