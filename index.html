@@ -221,7 +221,7 @@ const g='g'+it.id+tag;
 if(it.kind==='note'){
 return `<svg viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="${it.name} banknote illustration"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${it.c[0]}"/><stop offset="1" stop-color="${it.c[1]}"/></linearGradient></defs><rect width="320" height="160" rx="6" fill="url(#${g})"/><g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".6">${waves(320,160,22,5)}</g><rect x="9" y="9" width="302" height="142" rx="3" fill="none" stroke="#fff" stroke-opacity=".7"/><g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".6">${rosette(244,80,48,18)}</g><circle cx="244" cy="80" r="14" fill="${it.c[0]}" stroke="#fff" stroke-opacity=".8"/><text x="24" y="132" font-family="Bodoni Moda,serif" font-weight="700" font-size="${it.den.length>5?28:it.den.length>3?40:56}" fill="#fff">${it.den}</text><text x="24" y="38" font-family="DM Sans,sans-serif" font-size="12" fill="#fff" fill-opacity=".9">${it.country}</text></svg>`}
 return `<svg viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="${it.name} coin illustration"><defs><radialGradient id="${g}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${it.c[1]}"/><stop offset="1" stop-color="${it.c[0]}"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#${g})"/><circle cx="100" cy="100" r="86" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 4"/><g fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".7">${rosette(100,100,70,14)}</g><text x="100" y="${it.den?112:106}" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="700" font-size="${it.den.length>3?32:it.den.length>2?42:56}" fill="#000" fill-opacity=".65">${it.den||'◆'}</text><text x="100" y="150" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#000" fill-opacity=".6">${it.year}</text></svg>`}
-document.getElementById('emblem').innerHTML=rosette(200,200,180,36)+rosette(200,200,120,24)+rosette(200,200,66,16)+'<circle class="hub" cx="200" cy="200" r="22"/>';
+
 const grid=document.getElementById('grid'),q=document.getElementById('q'),dlg=document.getElementById('dlg'),cs=document.getElementById('cs'),so=document.getElementById('so');
 let filter='all';
 const nn=ITEMS.filter(i=>i.kind==='note').length,cn=ITEMS.filter(i=>i.kind==='coin').length;
@@ -230,7 +230,8 @@ const cty=[...new Set(ITEMS.map(i=>i.country))].sort();
 cs.innerHTML+=cty.map(c=>`<option>${c}</option>`).join('');
 document.getElementById('count').textContent=pcs+' pieces';
 document.getElementById("stat-pieces").textContent=pcs;
-document.getElementById("stat-countries").textContent=cty.length;\ndocument.getElementById("stat-types").textContent=nn+cn;
+document.getElementById("stat-countries").textContent=cty.length;
+document.getElementById("stat-types").textContent=nn+cn;
 const thumb=i=>i.img?`<img class="p${i.kind==='coin'?' r':''}" src="${i.img[0]}" alt="${i.name.replace(/"/g,'&quot;')}">`:art(i,'c');
 let cur=null;
 const gs=i=>i.g.map(x=>x[0]+(x[1]>1?' ×'+x[1]:'')).join(', ');
