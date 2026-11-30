@@ -192,7 +192,7 @@ header.top nav a{font-size:10px}
 <div class="profile-bottom"><span>EST. WITH CURIOSITY</span><span>✦ &nbsp; EVERY PIECE HAS A STORY</span></div>
 </div>
 <div class="welcome-line"><div><span class="eyebrow">A PERSONAL ARCHIVE</span><h2>Notes &amp; coins from around the world</h2><p class="bn">আমার সংগ্রহ</p></div><p class="welcome-note">A growing record of history, design and culture — one piece at a time.</p></div>
-<div class="stat-strip"><div><strong id="count"></strong><span>Pieces in collection</span></div><div><strong id="stat-countries">—</strong><span>Countries represented</span></div><div><strong id="stat-types">—</strong><span>Banknote &amp; coin types</span></div></div>
+<div class="stat-strip"><div><strong id="stat-pieces"></strong><span>Pieces in collection</span></div><div><strong id="stat-countries">—</strong><span>Countries represented</span></div><div><strong id="stat-types">—</strong><span>Banknote &amp; coin types</span></div></div>
 </section>
 </div>
 
@@ -229,7 +229,7 @@ const pcs=ITEMS.reduce((s,i)=>s+i.g.reduce((a,x)=>a+x[1],0),0);
 const cty=[...new Set(ITEMS.map(i=>i.country))].sort();
 cs.innerHTML+=cty.map(c=>`<option>${c}</option>`).join('');
 document.getElementById('count').textContent=pcs+' pieces';
-document.getElementById('tally').textContent=`${nn} banknote types, ${cn} coin types, ${cty.length} countries`;
+document.getElementById("stat-pieces").textContent=pcs;
 document.getElementById("stat-countries").textContent=cty.length;\ndocument.getElementById("stat-types").textContent=nn+cn;
 const thumb=i=>i.img?`<img class="p${i.kind==='coin'?' r':''}" src="${i.img[0]}" alt="${i.name.replace(/"/g,'&quot;')}">`:art(i,'c');
 let cur=null;
