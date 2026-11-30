@@ -84,36 +84,118 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:14px;opaci
 .section-heading p{margin:0;opacity:.75;font-size:14px}
 @media(max-width:720px){.profile-card{grid-template-columns:1fr}.profile-photo-wrap{grid-row:1;min-height:260px;max-height:320px}.profile-photo{min-height:260px;max-height:320px;mask-image:linear-gradient(180deg,#000 65%,transparent 100%);object-position:68% 38%}.profile-copy{padding-top:8px}.section-heading{display:block}.section-heading p{margin-top:8px}}
 
+
+/* Curated museum-inspired visual refresh */
+:root{--paper:#0b1718;--ink:#edf0e8;--brass:#d8b46a;--plum:#c6a77a;--card:#142426;--line:rgba(221,205,165,.18);color-scheme:dark}
+html{scroll-behavior:smooth;background:#0b1718}
+body{background:radial-gradient(ellipse at 50% -20%,#1d3937 0%,#0b1718 58%);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+.wrap{max-width:1240px;padding-left:clamp(18px,4vw,48px);padding-right:clamp(18px,4vw,48px)}
+h1,h2,h3{letter-spacing:-.035em}
+header.top{padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+header.top b{font-size:19px;letter-spacing:.09em;color:#f3d89b;text-transform:uppercase}
+header.top nav{gap:clamp(12px,2.5vw,28px)!important;align-items:center}
+header.top nav a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.82;transition:color .2s,opacity .2s}
+header.top nav a:hover{color:var(--brass)!important;opacity:1}
+#count{color:var(--brass);font-size:12px;white-space:nowrap}
+.profile{max-width:1240px;padding:42px clamp(18px,4vw,48px) 28px}
+.profile-card{grid-template-columns:1.08fr .92fr;min-height:450px;border:1px solid rgba(216,180,106,.3);border-radius:5px;background:linear-gradient(115deg,#172b2a 0%,#102221 54%,#233d36 100%);box-shadow:0 30px 80px rgba(0,0,0,.26)}
+.profile-copy{padding:clamp(28px,5vw,68px);align-self:center}
+.profile-kicker{font-size:10px;letter-spacing:.23em;color:#e2c17e}
+.spark{font-size:15px;margin-right:8px}
+.profile h1{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(44px,6.3vw,78px);line-height:1.02;letter-spacing:-.055em;color:#f5ead1;margin:20px 0 15px}
+.profile-role{font-size:15px;letter-spacing:.045em;color:#e4c68b;margin:0 0 5px}
+.profile-org{font-size:13px;color:#c0ccc2;margin:0 0 24px}
+.profile-org span{color:var(--brass);padding:0 5px}
+.profile-bio{font-size:15px;line-height:1.85;color:#d6dfd7;max-width:53ch;margin:0}
+.profile-skills{gap:8px;margin:23px 0 28px}
+.profile-skills span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#e6d3a6;border:1px solid rgba(216,180,106,.36);border-radius:2px;padding:7px 11px;background:rgba(255,255,255,.025)}
+.profile-links{gap:12px}
+.profile-links a{font-size:11px;letter-spacing:.09em;text-transform:uppercase;border-radius:2px;padding:12px 17px;background:#d8b46a;color:#142321}
+.profile-links a span{padding-left:12px;font-size:15px}
+.profile-links a.secondary{border-color:rgba(238,232,214,.35);color:#eee8d6;background:transparent}
+.profile-photo-wrap{min-height:420px;padding:28px 34px 42px 0;align-items:center;background:radial-gradient(ellipse at 60% 45%,rgba(216,180,106,.12),transparent 65%)}
+.photo-frame{position:relative;width:min(100%,430px);height:100%;min-height:360px;border:1px solid rgba(216,180,106,.48);padding:10px}
+.photo-frame:before{content:"";position:absolute;inset:17px;border:1px solid rgba(216,180,106,.24);pointer-events:none;z-index:1}
+.profile-photo{display:block;min-height:340px;height:100%;max-height:440px;object-fit:cover;object-position:center 30%;mask-image:none;filter:saturate(.82) contrast(1.04)}
+.photo-caption{position:absolute;right:22px;bottom:20px;z-index:2;background:#d8b46a;color:#142321;font-size:9px;letter-spacing:.2em;padding:8px 12px}
+.profile-bottom{grid-column:1/-1;display:flex;justify-content:space-between;padding:12px 26px;border-top:1px solid rgba(216,180,106,.22);font-size:9px;letter-spacing:.18em;color:#c5b58e}
+.welcome-line{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:44px 2px 24px}
+.eyebrow{font-size:10px;letter-spacing:.23em;color:var(--brass)}
+.welcome-line h2{font-size:clamp(28px,4vw,46px);margin:10px 0 3px;color:#f1eadb}
+.welcome-line .bn{font-size:22px;color:#d7b977}
+.welcome-note{max-width:31ch;color:#aebbb2;font-size:13px;line-height:1.8;margin:0 0 8px}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:4px}
+.stat-strip>div{padding:18px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.stat-strip>div:last-child{border-right:0}
+.stat-strip strong{font-family:"Bodoni Moda",Georgia,serif;font-size:26px;color:#e3c17b;font-weight:700}
+.stat-strip span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#aebbb2}
+.bar{background:rgba(11,23,24,.94);backdrop-filter:blur(16px);border-color:var(--line);padding:14px 0}
+.bar .wrap{gap:9px}
+.pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(216,180,106,.4);border-radius:2px;color:#e6ddc8;padding:9px 16px}
+.pill[aria-pressed="true"]{background:#d8b46a;border-color:#d8b46a;color:#152321}
+.sel,.search{font:400 13px "DM Sans",sans-serif;color:#edf0e8;background:#132526;border:1px solid rgba(216,180,106,.25);border-radius:2px;padding:10px 12px}
+.search::placeholder{color:#91a29a}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:30px 20px;padding:30px 0 64px}
+.item{padding:0 0 15px;border-bottom:1px solid rgba(216,180,106,.16);transition:transform .25s,border-color .25s}
+.item:hover{transform:translateY(-5px);border-color:rgba(216,180,106,.65)}
+.stage{height:205px;background:linear-gradient(145deg,#1a3030,#102020);border:1px solid rgba(216,180,106,.18);border-radius:2px}
+.stage img.p{max-height:178px}
+.item h3{font-size:20px;color:#f0eadb;margin:14px 0 4px}
+.meta{color:#aebbb2;font-size:12px}
+.tag{font-size:10px;letter-spacing:.06em;color:#dfc17e;border-color:rgba(216,180,106,.48);border-radius:2px;padding:3px 8px}
+.tag.rare{color:#edce8a;border-color:#a88345}
+.empty{color:#c6d1c8}
+dialog{background:#122324;color:#edf0e8;border:1px solid rgba(216,180,106,.4);border-radius:4px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.dhead{border-color:var(--line)}
+.x{border-color:rgba(216,180,106,.55);border-radius:2px;color:#e8d7ad}
+.dbody .stage{background:#1a3030}
+.dbody h2{color:#f2e7cf}
+dt{color:#aebbb2}dd{color:#f1eadb}dd a{color:#e2c17e}
+.note{border-color:var(--line);color:#c2cec5}
+footer{border-color:var(--line);color:#9eaea4}
+@media(max-width:760px){
+.profile{padding-top:24px}
+.profile-card{grid-template-columns:1fr}
+.profile-photo-wrap{grid-row:1;min-height:260px;max-height:330px;padding:18px 18px 0}
+.photo-frame{width:100%;min-height:250px;height:290px}
+.profile-photo{min-height:250px;max-height:290px;object-position:center 28%}
+.profile-copy{padding:26px 24px 32px}
+.profile h1{font-size:clamp(40px,11vw,60px);margin-top:14px}
+.profile-bottom{padding:12px 16px;font-size:8px;gap:12px}
+.welcome-line{display:block;padding-top:34px}
+.welcome-note{margin-top:12px}
+.stat-strip>div{padding:14px 10px}
+.stat-strip strong{font-size:22px}
+.stat-strip span{font-size:8px;letter-spacing:.07em}
+header.top nav{gap:10px!important}
+header.top nav a{font-size:10px}
+}
+@media(max-width:420px){.stat-strip{grid-template-columns:1fr 1fr}.stat-strip>div:nth-child(2){border-right:0}.stat-strip>div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><b>SIAM’S COLLECTION</b><nav aria-label="Main navigation" style="display:flex;gap:16px;align-items:center"><a href="#about" style="color:var(--ink);text-decoration:none">About</a><a href="#collection" style="color:var(--ink);text-decoration:none">Collection</a><span id="count"></span></nav></header>
-<section class="hero">
-<div>
-<h1>Notes &amp; coins from around the world</h1>
-<span class="bn">আমার সংগ্রহ</span>
-<p>Every piece I’ve gathered, with its country, year, grade and details. Tap any item to see more.</p>
-<p class="tally" id="tally"></p>
-</div>
-<svg class="emblem" id="emblem" viewBox="0 0 400 400" role="img" aria-label="Decorative security-print rosette"></svg>
-</section>
-</div>
-<section class="wrap profile" id="about">
+<section class="profile" id="about">
 <div class="profile-card">
 <div class="profile-copy">
-<div class="profile-kicker">Collector • Technologist • Lifelong Learner</div>
-<h2>Md. Siam Parvez</h2>
-<p class="profile-role">Assistant Programmer</p>
-<p class="profile-org">Rajshahi City Corporation (RCC)</p>
-<p class="profile-bio">A technology enthusiast and passionate collector of Bangladeshi and world banknotes and coins. I enjoy preserving pieces of history, exploring their stories, and building useful digital experiences.</p>
-<div class="profile-skills"><span>HTML</span><span>CSS</span><span>PHP</span><span>Numismatics</span></div>
-<div class="profile-links"><a href="#collection">Explore Collection</a><a class="secondary" href="https://github.com/siamparvez" target="_blank" rel="noopener">GitHub Profile</a></div>
+<div class="profile-kicker"><span class="spark">✦</span> PERSONAL CABINET · NUMISMATICS</div>
+<h1>Md. Siam Parvez</h1>
+<p class="profile-role">Collector, Technologist &amp; Lifelong Learner</p>
+<p class="profile-org">Assistant Programmer <span>·</span> Rajshahi City Corporation</p>
+<p class="profile-bio">Welcome to my personal cabinet of currency and history. I collect banknotes and coins from Bangladesh and around the world — preserving the stories, artistry and heritage behind every piece.</p>
+<div class="profile-skills"><span>Banknotes</span><span>Coins</span><span>Technology</span><span>HTML · CSS · PHP</span></div>
+<div class="profile-links"><a href="#collection">Explore the collection <span>↗</span></a><a class="secondary" href="https://github.com/siamparvez" target="_blank" rel="noopener">GitHub Profile</a></div>
 </div>
-<div class="profile-photo-wrap"><img class="profile-photo" src="https://github.com/siamparvez.png" alt="Portrait of Md. Siam Parvez"></div>
+<div class="profile-photo-wrap"><div class="photo-frame"><img class="profile-photo" src="https://github.com/siamparvez.png" alt="Portrait of Md. Siam Parvez"><span class="photo-caption">THE COLLECTOR</span></div></div>
+<div class="profile-bottom"><span>EST. WITH CURIOSITY</span><span>✦ &nbsp; EVERY PIECE HAS A STORY</span></div>
 </div>
-<div class="section-heading" id="collection"><h2>My Collection</h2><p>Banknotes and coins, each with a story to tell.</p></div>
+<div class="welcome-line"><div><span class="eyebrow">A PERSONAL ARCHIVE</span><h2>Notes &amp; coins from around the world</h2><p class="bn">আমার সংগ্রহ</p></div><p class="welcome-note">A growing record of history, design and culture — one piece at a time.</p></div>
+<div class="stat-strip"><div><strong id="count"></strong><span>Pieces in collection</span></div><div><strong id="stat-countries">—</strong><span>Countries represented</span></div><div><strong id="stat-types">—</strong><span>Banknote &amp; coin types</span></div></div>
 </section>
+</div>
+
 <div class="bar"><div class="wrap">
 <button class="pill" data-f="all" aria-pressed="true">All</button>
 <button class="pill" data-f="note" aria-pressed="false">Banknotes</button>
@@ -122,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:14px;opaci
 <input class="search" id="q" type="search" placeholder="Search name, country, year" aria-label="Search the collection">
 </div></div>
 <main class="wrap"><div class="grid" id="grid"></div></main>
-<footer><div class="wrap">Collection data from Numista.</div></footer>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>SIAM’S COLLECTION · A PERSONAL NUMISMATIC ARCHIVE</span><span>Built with curiosity &amp; care · <a href="https://github.com/siamparvez/my-collection" style="color:var(--brass)">GitHub</a></span></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><span class="meta" id="dk"></span><button class="x" id="close">Close</button></div>
@@ -147,7 +229,7 @@ const pcs=ITEMS.reduce((s,i)=>s+i.g.reduce((a,x)=>a+x[1],0),0);
 const cty=[...new Set(ITEMS.map(i=>i.country))].sort();
 cs.innerHTML+=cty.map(c=>`<option>${c}</option>`).join('');
 document.getElementById('count').textContent=pcs+' pieces';
-document.getElementById('tally').textContent=`${nn} banknote types, ${cn} coin types, ${cty.length} countries`;
+document.getElementById('tally').textContent=`${nn} banknote types, ${cn} coin types, ${cty.length} countries`;\ndocument.getElementById("stat-countries").textContent=cty.length;\ndocument.getElementById("stat-types").textContent=nn+cn;
 const thumb=i=>i.img?`<img class="p${i.kind==='coin'?' r':''}" src="${i.img[0]}" alt="${i.name.replace(/"/g,'&quot;')}">`:art(i,'c');
 let cur=null;
 const gs=i=>i.g.map(x=>x[0]+(x[1]>1?' ×'+x[1]:'')).join(', ');
